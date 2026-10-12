@@ -1,4 +1,4 @@
-MCP Crypto Server — README
+MCP Crypto Server 
 
 
 📌 Overview
