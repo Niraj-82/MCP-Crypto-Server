@@ -20,3 +20,17 @@ startup rollback, async sentinel, HTTP cancellation. Some cases contain several 
 Review raw results via `uv run --no-sync pytest -s -W error`. Run in a trusted local environment.
 The JSON advisory snapshot is adjacent. No benchmark was run. CI workflow configured for both
 OSes; runner execution remains pending until observed. No test skip is accepted by the workflow.
+
+## First hosted matrix
+
+[Run 51724331708](https://github.com/Niraj-82/MCP-Crypto-Server/actions/runs/51724331708)
+at commit 709ea07b8f6f49e7ddee42708b8c28db06234563 completed successfully on Ubuntu
+(CPython 3.12.16, 5 passed in 3.13 s) and Windows Server 2025 (CPython 3.12.10,
+5 passed in 3.52 s). Both core and protocol installs, lint, formatting, typing,
+case count/no-skip assertion and pip-audit succeeded.
+
+Windows printed SHA-256 a48a8bb60286d8b6fe4d47c250c8546e8c5bbe50e071b530964d84dcc4842367;
+locally converting the LF lock to CRLF reproduced this exact hash. The dependency
+semantics match but FZ1 requires byte equality. The second commit enforces LF on
+uv.lock via .gitattributes and adds a direct tracked-byte equality assertion before
+sync. The second matrix must establish G1 closure.

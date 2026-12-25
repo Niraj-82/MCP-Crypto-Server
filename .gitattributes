@@ -1,0 +1,2 @@
+# Keep the lockfile byte-identical across platforms.
+uv.lock text eol=lf
