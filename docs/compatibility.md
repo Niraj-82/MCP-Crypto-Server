@@ -37,9 +37,11 @@ a separate settings library is unnecessary at Stage 0.
 - The build backend is pinned. The lock includes the development copy of hatchling.
   Build isolation itself may still resolve transitive build requirements; release-artifact
   reproducibility is a separate G12 condition.
-- Windows runner not locally available. Workflow defines Linux/Windows locked installs,
-  imports, tests, type/lint checks and audit. Until Windows execution evidence is recorded,
-  G1 remains partial, including the pure core. No Stage 1 approval inferred.
+- GitHub Actions run 51724564079 executed clean Linux (CPython 3.12.16) and Windows
+  Server 2025 (CPython 3.12.10) installs with the same tracked lockfile bytes and SHA-256.
+  Both core-only and protocol environments imported successfully. G1 passes for the
+  selected matrix. Future versions and other platforms remain unverified.
+  See stage0/quality.md for job links and the initial CRLF discrepancy.
 - Some package metadata lacks an SPDX expression; inspect license files and classifiers
   before distribution. No project license selected. See stage0/dependency-inventory.md.
 

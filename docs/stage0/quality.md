@@ -18,8 +18,8 @@ Lock SHA-256: `7bdfd36f579a73e41213d4feac007a737a728f4a79248a67c0ec780545d343f2`
 Five collected cases: stdio discovery/outputs/cancellation, HTTP discovery/outputs/boundaries,
 startup rollback, async sentinel, HTTP cancellation. Some cases contain several assertions.
 Review raw results via `uv run --no-sync pytest -s -W error`. Run in a trusted local environment.
-The JSON advisory snapshot is adjacent. No benchmark was run. CI workflow configured for both
-OSes; runner execution remains pending until observed. No test skip is accepted by the workflow.
+The JSON advisory snapshot is adjacent. No benchmark was run. CI workflow executes both OSes.
+No test skip is accepted by the workflow. See hosted runs below.
 
 ## First hosted matrix
 
@@ -34,3 +34,21 @@ locally converting the LF lock to CRLF reproduced this exact hash. The dependenc
 semantics match but FZ1 requires byte equality. The second commit enforces LF on
 uv.lock via .gitattributes and adds a direct tracked-byte equality assertion before
 sync. The second matrix must establish G1 closure.
+
+## Final hosted confirmation
+
+[Run 51724564079](https://github.com/Niraj-82/MCP-Crypto-Server/actions/runs/51724564079)
+at tested commit b5062a557b354142b3641549d4e395885c9983e5. Retrieved both job logs and
+step conclusions. Both jobs concluded success.
+
+| Job | Interpreter | Test result | Lock check | Remaining checks |
+|---|---|---|---|---|
+| [Ubuntu 159899012137](https://github.com/Niraj-82/MCP-Crypto-Server/actions/runs/51724564079/job/159899012137) | 3.12.16 | 5 passed in 3.62 s | Exact bytes | All passed |
+| [Windows 159899012602](https://github.com/Niraj-82/MCP-Crypto-Server/actions/runs/51724564079/job/159899012602) | 3.12.10 | 5 passed in 2.28 s | Exact bytes | All passed |
+
+Both jobs reported lock SHA-256 `7bdfd36f579a73e41213d4feac007a737a728f4a79248a67c0ec780545d343f2`.
+The explicit tracked-byte equality check, fresh frozen core and protocol installs, async
+sentinel, no-skip assertion, lint, format, mypy and pip-audit all succeeded. Scanner logs
+said no known vulnerabilities found. This closes G1 and the scoped G2 experiment.
+No production security claim. Documentation-only evidence commit follows; workflow intentionally
+ignores docs-only pushes. Executable files and the lock have not changed since the tested commit.

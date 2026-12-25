@@ -39,5 +39,6 @@ Local test client clears proxy environment for loopback only. No venue calls.
 
 Commands: `uv sync --frozen --extra protocol`; `uv run --no-sync pytest -W error`.
 All five tests executed successfully on Linux, including real subprocess/loopback tests.
-Windows G1/G2 matrix remains pending until a runner executes. No complete MCP server or
-independent ecosystem-client compatibility claim.
+Hosted run 51724564079 also passed all five tests on Linux and Windows. G2 passes for
+this narrow feasibility harness. No complete MCP server or independent ecosystem-client
+compatibility claim. See quality.md for execution references.

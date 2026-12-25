@@ -3,8 +3,8 @@
 Frozen design FZ1, SHA-256 of Freeze_05 record
 be1c5eda4f52ba5ac555f951ccb151dc8c172deccfb62de7157ffff80ba02446.
 Use the preserved Architecture Freeze archive, not earlier proposed specifications.
-Current scope and gates: Freeze_03 G0–G2 and Freeze_04 Stage 1. G1 remains pending until
-Windows runs; do not begin Stage 1 before the owner resolves the gate and approves.
+Current scope and gates: Freeze_03 G0–G2 and Freeze_04 Stage 1. G0–G2 have passed
+for the declared scope. Do not begin Stage 1 before the owner approves.
 
 Once authorized, continue **v2/stage-0**. Create pure domain identity, numbers, quality,
 replay, then application ports/queries and adapters/fixture. Do not add provider modules.

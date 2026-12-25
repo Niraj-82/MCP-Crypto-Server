@@ -10,3 +10,7 @@
   deployment or main modification. No automatic tagging.
 - Later separate MCP-Crypto-Server-v2 publication requires explicit owner authorization
   after all mandatory gates. Preserve relevant history and attribution.
+
+- First hosted matrix exposed CRLF checkout of uv.lock on Windows. Enforce LF with
+  .gitattributes and a byte equality CI gate. Second hosted matrix passed both OSes.
+- Final documentation-only commit records observed evidence. Code and locked versions unchanged.

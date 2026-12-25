@@ -2,7 +2,7 @@
 
 | Risk | Gate / next action |
 |---|---|
-| Windows dependency and execution evidence missing | G1/G2, run configured Windows job and capture results. A lock alone is not compatibility. |
+| Cross-platform compatibility verified for current lock only | G1/G2 pass for CPython 3.12.16 Linux and 3.12.10 Windows in run 51724564079; repeat on changes. Initial CRLF discrepancy fixed. |
 | Known baseline installation and async runner defects | G0 recorded, preserve v1. No repair in Stage 0. |
 | v1 Docker build and Python 3.10 not run | No Docker engine. Reproduce separately if v1 release scope requires it. |
 | Consumer inventory incomplete | Hold v1 retirement until migration decision. |
