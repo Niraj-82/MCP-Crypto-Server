@@ -110,3 +110,17 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# v2 development
+.venv/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.log
+
+!.python-version
